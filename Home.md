@@ -1,10 +1,10 @@
-## Installing the Package
+## 1.1 - Installing the Package
 
 ```bash
 pip install -U ontologytoapi
 ```
 
-## Ontological Framework:
+## 1.2 - Ontological Framework
 
 - The following classes, relationships and data properties serve as a semantic blueprint for both metadata and business models.
 
@@ -18,13 +18,3 @@ The ontological framework is composed of four main modules:
   - **BusinessModel Ontology Module:** This module captures the specific business logic and rules governing some operation, it requires an ExternalCode concretization, and it can require any metadata or parameter (To be sent in the API request).
   - **ExternalCode Ontology Module:** This module has all the technical details to connect to an external code, it also adds the possibility to dynamically require python packages.
   - **Communications Ontology Module:** This module describes the communication technologies that can be used to fetch the data of some metadata in multiple forms (e. g).
-
-## Extending the Ontological Framework
-
-- TODO
-
-> From now on you must be ready to go and create your own ontological specification importing the [Ontology Modules](https://github.com/JCGCosta/OntologyToAPI/tree/master/OntologicalFramework) and extending it. You can do this by using the Protégé ontology editor (https://protege.stanford.edu/). Or if you prefer you can use any text editor to create your ontology files in the supported formats (.ttl, .rdf, .owl).
-
-## Accessing data inside a Bussiness Model
-
-- TODO
