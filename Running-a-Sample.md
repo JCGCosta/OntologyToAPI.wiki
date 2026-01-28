@@ -1,6 +1,6 @@
-## 2.1 - Temperature Convertion Sample
+## 4.1 - Temperature Conversion Sample
 
-- The sample below represent a self-contained SQLite database with some sample data from temperature and relative humidity, a bussiness model to convert temperature from Celsius to Fahrenheit, also data can be passed via endpoint parameters to be converted by the example bussiness model.
+- The sample below represent a self-contained SQLite database with some sample data from temperature and relative humidity, a business model to convert temperature from Celsius to Fahrenheit, also data can be passed via endpoint parameters to be converted by the example business model.
 
 ---
 
