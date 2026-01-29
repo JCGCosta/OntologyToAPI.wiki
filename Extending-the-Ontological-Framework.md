@@ -39,6 +39,8 @@ The following modules are necessary, because some automated operation in the lib
 The initial required prefix is the prefix that address the current file concepts.
 
 ```turtle
+# ./platform_metadata.ttl
+
 @prefix : <http://www.example.com/platform_sample_metadata#> .
 <http://www.example.com/platform_sample_metadata> rdf:type owl:Ontology .
 ```
@@ -46,12 +48,16 @@ The initial required prefix is the prefix that address the current file concepts
 After setting up your first Metadata Ontology file with the initial prefixes, you are invited to import your own domain knowledge concepts to the current ontology (For the matter of sampling the domain knowledge will be [FOAF](https://xmlns.com/foaf/spec/) which is a widely used ontology and its specification can be found online).
 
 ```turtle
+# ./platform_metadata.ttl
+
 @prefix foaf: <https://xmlns.com/foaf/spec/> .
 ```
 
 After all prefixes being settle, the first step is to connect your own class concepts with the OntologyToAPI framework concepts.
 
 ```turtle 
+# ./platform_metadata.ttl
+
 :FacesBook_Users rdfs:subClassOf foaf:Group ,
 								 md:Metadata . 
 :FacesBook_Users rdfs:comment "Represents the user from a online social platform." .
@@ -60,6 +66,8 @@ After all prefixes being settle, the first step is to connect your own class con
 Configuring a database connection with a Mongo database as example (The full list can be found at [supported technologies](https://github.com/JCGCosta/OntologyToAPI?tab=readme-ov-file#supported-communication-technologies-are-currently)) (You may also notice that the user and password may be visible in the ontology, but in further versions we expect to add other connection concerns for security purposes).
 
 ```turtle
+# ./platform_metadata.ttl
+
 :MySQL_DB rdf:type owl:NamedIndividual , comm:DatabaseCommunication ;  
          comm:hasConnectionString "mysql+aiomysql://<USERNAME>:<PASSWORD>@<IP>:<PORT>/<DATABASE_NAME>" ;  
          comm:usesTechnology "MYSQL" .
@@ -68,6 +76,8 @@ Configuring a database connection with a Mongo database as example (The full lis
 Now you need to configure at least one data source for your data.
 
 ```turtle
+# ./platform_metadata.ttl
+
 :FacesBook_Users_S rdf:type owl:NamedIndividual , md:Source ;  
 				   md:hasCommunicationTechnology :MySQL_DB ;  
 				   md:hasDescription "Retrieves ALL users from the FacesBook plaform from the Mongo Database." .  
@@ -77,6 +87,8 @@ Now you need to configure at least one data source for your data.
 And finally connect your metadata concept with the source you already created.
 
 ```turtle
+# ./platform_metadata.ttl
+
 :FacesBook_Users_R rdf:type owl:NamedIndividual , :FacesBook_Users ;  
                   md:hasSource :FacesBook_Users_S ;  
                   md:hasType "dict" .
@@ -86,18 +98,24 @@ And finally connect your metadata concept with the source you already created.
 The initial required prefix is the prefix that address the current file concepts (Don't forget to also include the prefixes from the OntologyToAPI modules referred above).
 
 ```turtle
+# ./platform_business_models.ttl
+
 @prefix : <http://www.example.com/platform_sample_business_models#> .
 ```
 
 After setting up your first Business Model Ontology file with the initial prefixes, you can also include a metadata ontology to your business model to execute with the data you already configured before.
 
 ```turtle
+# ./platform_business_models.ttl
+
 @prefix FacesBook: <http://www.example.com/platform_sample_metadata#> .
 ```
 
 For best practices, include the import description in your ontology header.
 
 ```turtle
+# ./platform_business_models.ttl
+
 <http://www.example.com/platform_sample_business_models> rdf:type owl:Ontology ; 
 	owl:imports <http://www.example.com/platform_sample_metadata/1.0.0> .
 ```
@@ -105,6 +123,8 @@ For best practices, include the import description in your ontology header.
 First, when all prefixes and initial preparation are settle, create a business model class with the OntologyToAPI framework concepts.
 
 ```turtle
+# ./platform_business_models.ttl
+
 :MatchingUsersInterests rdf:type owl:Class ;  
 					    rdfs:subClassOf bm:BusinessModel ;  
 					    rdfs:comment "Calculate a matrix of most compactible users based on their personal interests." .
@@ -113,14 +133,18 @@ First, when all prefixes and initial preparation are settle, create a business m
 You may also require API parameters to be passed to your business model before execution. (Attention the parameter type defines which data will be possible to be passed to the business model, and the available types are: str, float, int, bool, UploadFile, and any other file type FastAPI supports to be passed as [query params](https://fastapi.tiangolo.com/tutorial/query-params/).)
 
 ```turtle
+# ./platform_business_models.ttl
+
 :MinMThreshold rdf:type owl:NamedIndividual , bm:Parameter ;  
-               bm:hasParameterLabel "Minimun Match Threshold" ;  
+               bm:hasParameterLabel "MinimunMatchThreshold" ;  
                bm:hasParameterType "float" .
 ```
 
 In the next step, you will be required to configure the data processing external code, in which data will be managed and the results are gonna be made available by the API.
 
 ```turtle
+# ./platform_business_models.ttl
+
 :MatchingUsersFunction rdf:type owl:NamedIndividual ,  
                                 excode:ExternalCode ;  
                        excode:hasFunction "optimize_matching_users" ;  
@@ -131,6 +155,8 @@ In the next step, you will be required to configure the data processing external
 Then finally connect your business model concept with the external code and metadata you already configured.
 
 ```turtle
+# ./platform_business_models.ttl
+
 :MUInterests_R rdf:type owl:NamedIndividual , :MatchingUsersInterests ;  
                bm:hasExternalCode :MatchingUsersFunction ;  
                bm:hasParameter :MinMThreshold .

@@ -1,9 +1,16 @@
-## 3.1 - Extending the Ontological Framework
+## 5.1 - APIGenerator (Object)
 
-- TODO
+```python
+OntologyToAPI.core.APIGenerator.APIGenerator
+```
+#### Methods
 
-> From now on you must be ready to go and create your own ontological specification importing the [Ontology Modules](https://github.com/JCGCosta/OntologyToAPI/tree/master/OntologicalFramework) and extending it. You can do this by using the Protégé ontology editor (https://protege.stanford.edu/). Or if you prefer you can use any text editor to create your ontology files in the supported formats (.ttl, .rdf, .owl).
+> APIGenerator() -> OntologyToAPI.core.APIGenerator.APIGenerator (Constructor)
+- showLogs : bool - Show the serialisation and configuration process when handling the ontologies and generating the API.
 
-## 3.2 - Accessing data inside a Bussiness Model
+> load_ontologies() -> None
+- paths : List[str] - Load a list of ontology files in .rdf .owl or .ttl.
 
-- TODO
+> serialize_ontologies() -> None
+
+> generate_api_routes() -> fastapi.FastAPI
