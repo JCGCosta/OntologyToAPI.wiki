@@ -1,5 +1,3 @@
-# OntologyToAPI Vocabulary
-
 This page provides the technical definitions for the **OntologyToAPI** suite. This vocabulary is versioned and modularized to ensure findability and interoperability, following FAIR principles for ontological development.
 
 ## General Metadata
@@ -146,4 +144,58 @@ Represents the metadata concepts from multiple data sources.
 
 ##### md:hasSource
 * > **Type:** Object Property
-*
+* > **Constraints:** Functional Property
+* > **Description:** The metadata has some source of data.
+* > **Domain:** `md:Metadata`
+* > **Range:** `md:Source`
+
+##### md:hasCommunicationTechnology
+* > **Type:** Object Property
+* > **Constraints:** Functional Property
+* > **Description:** The metadata utilizes a communication technology to be achievable.
+* > **Domain:** `md:Source`
+* > **Range:** `comm:CommunicationTechnology`
+
+##### md:hasQuery
+* > **Type:** Data Property
+* > **Constraints:** Functional Property
+* > **Description:** An query to retrieve the data from a given source.
+* > **Domain:** `md:Source`
+* > **Range:** `xsd:string`
+
+##### md:hasType
+* > **Type:** Data Property
+* > **Constraints:** Functional Property
+* > **Description:** The metadata data type.
+* > **Domain:** `md:Metadata`
+* > **Range:** `xsd:string`
+
+---
+
+## Module: External Code
+Represents the concepts as an interface to some external piece of code.
+
+##### excode:ExternalCode
+* > **Type:** Class
+* > **Description:** Is the literal representation of a external code within a system.
+
+##### excode:hasPythonFile
+* > **Type:** Data Property
+* > **Constraints:** Functional Property
+* > **Description:** The python file path of an external code.
+* > **Domain:** `excode:ExternalCode`
+* > **Range:** `xsd:string`
+
+##### excode:hasFunction
+* > **Type:** Data Property
+* > **Constraints:** Functional Property
+* > **Description:** A function name write in python.
+* > **Domain:** `excode:ExternalCode`
+* > **Range:** `xsd:string`
+
+##### excode:requiresLib
+* > **Type:** Data Property
+* > **Constraints:** Functional Property
+* > **Description:** The libraries required to be dynamically imported to support the external code.
+* > **Domain:** `excode:ExternalCode`
+* > **Range:** `xsd:string`
