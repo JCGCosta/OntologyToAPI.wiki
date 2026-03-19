@@ -1,5 +1,3 @@
-# OntologyToAPI Vocabulary
-
 This page provides the technical definitions for the OntologyToAPI suite. This vocabulary is versioned and modularized to ensure findability and interoperability.
 
 ## General Metadata
