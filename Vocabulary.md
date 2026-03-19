@@ -9,9 +9,9 @@ This page provides the technical definitions for the **OntologyToAPI** suite. Th
 ## Namespaces & Prefixes
 | Prefix | URI |
 | :--- | :--- |
-| `bm:` | `http://www.cedri.com/OntologyToAPI-BusinessModel#` |
-| `comm:` | `http://www.cedri.com/OntologyToAPI-Communications#` |
-| `excode:` | `http://www.cedri.com/OntologyToAPI-ExternalCode#` |
-| `md:` | `http://www.cedri.com/OntologyToAPI-Metadata#` |
+| `bm:` | `https://github.com/JCGCosta/OntologyToAPI/wiki/OntologyToAPI_BusinessModel#` |
+| `comm:` | `https://github.com/JCGCosta/OntologyToAPI/wiki/OntologyToAPI_Communications#` |
+| `excode:` | `https://github.com/JCGCosta/OntologyToAPI/wiki/OntologyToAPI_ExternalCode#` |
+| `md:` | `https://github.com/JCGCosta/OntologyToAPI/wiki/OntologyToAPI_Metadata#` |
 
 ---
