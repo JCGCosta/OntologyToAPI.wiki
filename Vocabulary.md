@@ -1,3 +1,5 @@
+# OntologyToAPI Vocabulary
+
 This page provides the technical definitions for the **OntologyToAPI** suite. This vocabulary is versioned and modularized to ensure findability and interoperability, following FAIR principles for ontological development.
 
 ## General Metadata
@@ -19,47 +21,49 @@ This page provides the technical definitions for the **OntologyToAPI** suite. Th
 ## Module: Business Model
 Defines the business logic interfaces and their relationships with metadata and code.
 
-##### bm:BusinessModel
+##### BusinessModel
 * > **Type:** Class
 * > **Description:** Represents a business model that is related with metadata and can have external code.
 
-##### bm:Parameter
+##### Parameter
 * > **Type:** Class
 * > **Description:** An parameter required to run an Business Model.
 
-##### bm:hasExternalCode
+##### hasExternalCode
 * > **Type:** Object Property
 * > **Description:** A business model have some external code.
 * > **Domain:** `bm:BusinessModel`
 * > **Range:** `excode:ExternalCode`
 
-##### bm:hasParameter
+##### hasParameter
 * > **Type:** Object Property
 * > **Description:** A business model with some endpoint url API parameters.
 * > **Domain:** `bm:BusinessModel`
 * > **Range:** `bm:Parameter`
 
-##### bm:requiresMetadata
+##### requiresMetadata
 * > **Type:** Object Property
 * > **Constraints:** Inverse Functional Property
 * > **Description:** The metadata required to achieve some goal of a business model.
 * > **Domain:** `bm:BusinessModel`
 * > **Range:** `md:Metadata`
 
-##### bm:hasOutputMetadata
+##### hasOutputMetadata
 * > **Type:** Object Property
 * > **Constraints:** Inverse Functional Property
 * > **Description:** The metadata that represent the output data of one API endpoint.
 * > **Domain:** `bm:BusinessModel`
 * > **Range:** `md:Metadata`
 
-##### bm:hasParameterLabel
+##### hasParameterLabel
 * > **Type:** Data Property
+* > **Description:** The label of a parameter.
 * > **Domain:** `bm:Parameter`
 * > **Range:** `xsd:string`
 
-##### bm:hasParameterType
+##### hasParameterType
 * > **Type:** Data Property
+* > **Description:** The data type of a parameter.
 * > **Domain:** `bm:Parameter`
 * > **Range:** `xsd:string`
 
@@ -68,64 +72,64 @@ Defines the business logic interfaces and their relationships with metadata and 
 ## Module: Communication
 Describes the technical protocols and connection details for data exchange.
 
-##### comm:CommunicationTechnology
+##### CommunicationTechnology
 * > **Type:** Class
 * > **Description:** A class representing communication technology.
 
-##### comm:APICommunication
+##### APICommunication
 * > **Type:** Class
 * > **Subclass of:** `comm:CommunicationTechnology`
 * > **Description:** A class representing API-based communication.
 
-##### comm:DatabaseCommunication
+##### DatabaseCommunication
 * > **Type:** Class
 * > **Subclass of:** `comm:CommunicationTechnology`
 * > **Description:** A class representing communication with databases.
 
-##### comm:FileBasedCommunication
+##### FileBasedCommunication
 * > **Type:** Class
 * > **Subclass of:** `comm:CommunicationTechnology`
 * > **Description:** A class representing communication through file systems.
 
-##### comm:hasIPAddress
+##### hasIPAddress
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
 * > **Description:** The internet protocol address.
 * > **Domain:** `comm:CommunicationTechnology`
 * > **Range:** `xsd:string`
 
-##### comm:hasPort
+##### hasPort
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
 * > **Description:** Has default port.
 * > **Domain:** `comm:CommunicationTechnology`
 * > **Range:** `xsd:integer`
 
-##### comm:hasConnectionString
+##### hasConnectionString
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** Connection string for databases (e.g., SQL and non-SQL databases).
+* > **Description:** connection string for databases (e.g., SQL and non-SQL databases).
 * > **Domain:** `comm:DatabaseCommunication`
 * > **Range:** `xsd:string`
 
-##### comm:hasRequestURL
+##### hasRequestURL
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** Has a request URL mainly for an API call.
+* > **Description:** has a request URL mainly for an API call.
 * > **Domain:** `comm:APICommunication`
 * > **Range:** `xsd:string`
 
-##### comm:usesMessageFormat
+##### usesMessageFormat
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
 * > **Description:** e.g., JSON, XML, Protobuf, Binary.
 * > **Domain:** `comm:CommunicationTechnology`
 * > **Range:** `xsd:string`
 
-##### comm:isStateful
+##### isStateful
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** Whether the communication maintains state (e.g., WebSockets = true, REST = false).
+* > **Description:** whether the communication maintains state (e.g., WebSockets = true, REST = false).
 * > **Domain:** `comm:CommunicationTechnology`
 * > **Range:** `xsd:boolean`
 
@@ -134,68 +138,68 @@ Describes the technical protocols and connection details for data exchange.
 ## Module: Metadata
 Represents the metadata concepts from multiple data sources.
 
-##### md:Metadata
+##### Metadata
 * > **Type:** Class
 * > **Description:** The metadata of any kind of data.
 
-##### md:Source
+##### Source
 * > **Type:** Class
 * > **Description:** The source of an given data.
 
-##### md:hasSource
+##### hasSource
 * > **Type:** Object Property
 * > **Constraints:** Functional Property
 * > **Description:** The metadata has some source of data.
 * > **Domain:** `md:Metadata`
 * > **Range:** `md:Source`
 
-##### md:hasCommunicationTechnology
+##### hasCommunicationTechnology
 * > **Type:** Object Property
 * > **Constraints:** Functional Property
 * > **Description:** The metadata utilizes a communication technology to be achievable.
 * > **Domain:** `md:Source`
 * > **Range:** `comm:CommunicationTechnology`
 
-##### md:hasQuery
+##### hasQuery
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** An query to retrieve the data from a given source.
+* > **Description:** an query to retrieve the data from a given source.
 * > **Domain:** `md:Source`
 * > **Range:** `xsd:string`
 
-##### md:hasType
+##### hasType
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** The metadata data type.
+* > **Description:** the metadata data type.
 * > **Domain:** `md:Metadata`
 * > **Range:** `xsd:string`
 
 ---
 
 ## Module: External Code
-Represents the concepts as an interface to some external piece of code.
+Represents concepts acting as an interface to external pieces of code.
 
-##### excode:ExternalCode
+##### ExternalCode
 * > **Type:** Class
-* > **Description:** Is the literal representation of a external code within a system.
+* > **Description:** is the literal representation of a external code within a system.
 
-##### excode:hasPythonFile
+##### hasPythonFile
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** The python file path of an external code.
+* > **Description:** the python file path of an external code.
 * > **Domain:** `excode:ExternalCode`
 * > **Range:** `xsd:string`
 
-##### excode:hasFunction
+##### hasFunction
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** A function name write in python.
+* > **Description:** a function name write in python.
 * > **Domain:** `excode:ExternalCode`
 * > **Range:** `xsd:string`
 
-##### excode:requiresLib
+##### requiresLib
 * > **Type:** Data Property
 * > **Constraints:** Functional Property
-* > **Description:** The libraries required to be dynamically imported to support the external code.
+* > **Description:** the libraries required to be dynamically imported to support the external code.
 * > **Domain:** `excode:ExternalCode`
 * > **Range:** `xsd:string`
