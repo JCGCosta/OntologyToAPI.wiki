@@ -21,6 +21,6 @@ In order to maintain the ontology reusable, the hole [vocabulary/namespaces](htt
 - [Communications Ontology](https://github.com/JCGCosta/OntologyToAPI/wiki/OntologyToAPI_Communication): [Comm_RawTTLFile](https://github.com/JCGCosta/OntologyToAPI/blob/master/OntologicalFramework/OntologyToAPI-Communication.ttl)
 - [External Code Ontology](https://github.com/JCGCosta/OntologyToAPI/wiki/OntologyToAPI_ExternalCode): [ExCode_RawTTLFile](https://github.com/JCGCosta/OntologyToAPI/blob/master/OntologicalFramework/OntologyToAPI-ExternalCode.ttl)
 
-## 1.3 Library Usage
+## 1.3 - Library Usage
 
 A [descriptive implementation](https://github.com/JCGCosta/OntologyToAPI/wiki/Generating-your-API) and [python package documentation](https://github.com/JCGCosta/OntologyToAPI/wiki/Technical-Docs) can also be found in this wiki.
